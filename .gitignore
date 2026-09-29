@@ -1,0 +1,12 @@
+node_modules
+dist
+bin
+obj
+.env
+.DS_Store
+apps/api/prisma/dev.db
+apps/api/prisma/dev.db-journal
+apps/api/dev.db
+apps/api/dev.db-journal
+apps/dotnet/BuildJira.Api/Data/buildjira-data.json
+coverage
