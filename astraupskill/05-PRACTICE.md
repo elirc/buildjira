@@ -42,7 +42,7 @@ After the rejection, update ATLAS-102’s description and reopen the store. Asse
 
 `UpdateIssue` now publishes the validated candidate by replacing the stored object. Put the old shape back for one run:
 
-1. Restore the copy-back helper and call it instead of the replacement (the original is in `snapshots/BuildJiraStore-before.cs.txt`; the delivered intermediate version is quoted in chapter 03).
+1. Restore the copy-back helper and call it instead of the replacement (the original is in `astraupskill/snapshots/BuildJiraStore-before.cs.txt`; the delivered intermediate version is quoted in chapter 03).
 2. Now add a ninth patchable property. `Issue.SprintId` already exists and is not patchable - add a `sprintId` branch to `ApplyPatch` that accepts a string or null, and **do not** add it to the copy-back helper.
 3. **Predict** what a `PATCH {"sprintId":"spr_atlas_7"}` returns and what the board shows afterwards. Write the status code down before running.
 4. Run `dotnet test tests/BuildJira.Api.Tests/BuildJira.Api.Tests.csproj -c Release`. Which test catches it? Which do not, and why?
@@ -58,8 +58,8 @@ Add a test asserting that a patch body containing `"id"`, `"key"` or `"createdAt
 
 `snapshots/` holds the exact pre-change files.
 
-1. Copy `snapshots/BuildJiraStore-before.cs.txt` over `apps/dotnet/BuildJira.Api/Services/BuildJiraStore.cs`.
-2. **Predict** which of the 20 tests go red, and for each, which assertion fires first: the in-memory DTO comparison, the project timestamp, the audit count, the file bytes, or the reopened title.
+1. Copy `astraupskill/snapshots/BuildJiraStore-before.cs.txt` (path from the repo root) over `apps/dotnet/BuildJira.Api/Services/BuildJiraStore.cs`.
+2. **Predict** which tests go red, and for each, which assertion fires first: the in-memory DTO comparison, the project timestamp, the audit count, the file bytes, or the reopened title.
 3. Run `dotnet test tests/BuildJira.Api.Tests/BuildJira.Api.Tests.csproj -c Release` and record every failing name and message.
 4. Pay attention to `ARejectedTitle_DoesNotBecomeDurable_WhenAnUnrelatedIssueIsSaved`: this is the headline bug, and its failure message names a title that should never have reached disk.
 5. Restore the delivered file, re-run to green, and write one sentence per failure naming the line of the repair that fixed it.
